@@ -1,0 +1,40 @@
+# Local full stack: PostgreSQL + API/SPA + Jaeger (traces). Synthetic data only.
+#   docker compose up --build      → http://localhost:8080   (traces: http://localhost:16686)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: digitalbank
+      POSTGRES_USER: bank_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bank_app_dev_only}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bank_app -d digitalbank"]
+      interval: 5s
+      retries: 10
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62
+    ports: ["16686:16686"]
+
+  api:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8080:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Bank: Host=db;Database=digitalbank;Username=bank_app;Password=${DB_PASSWORD:-bank_app_dev_only}
+      Database__MigrateOnStartup: "true"
+      Auth__RequireSecureCookies: "false"   # plain HTTP on localhost only; keep true behind TLS
+      App__PublicBaseUrl: http://localhost:8080
+      Seed__Admin__Email: admin@bank.local
+      Seed__Admin__Password: ${ADMIN_PASSWORD:-Admin#Passw0rd!}
+      Seed__Employee__Email: employee@bank.local
+      Seed__Employee__Password: ${EMPLOYEE_PASSWORD:-Employee#Passw0rd!}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+    volumes: [mail:/tmp/mail]
+
+volumes:
+  pgdata:
+  mail:

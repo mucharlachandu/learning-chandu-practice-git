@@ -1,0 +1,14 @@
+**/bin
+**/obj
+**/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+.git
+.github
+.mail
+infra
+docs
+tests
+bank-ui
+*.md

@@ -55,3 +55,15 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+## Digital bank project
+.mail/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/node_modules/
+*.tfstate
+*.tfstate.*
+.terraform/
+infra/terraform/*.tfvars
+!infra/terraform/example.tfvars

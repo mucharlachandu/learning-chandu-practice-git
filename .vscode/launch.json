@@ -1,0 +1,31 @@
+{
+  // Run and Debug configurations (Ctrl+Shift+D). Explained in docs/BEGINNER-WALKTHROUGH.md, part 4.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Starts the API under the debugger, exactly like `dotnet run --launch-profile http`.
+      // Needs the "C#" extension by Microsoft. Stop any API you started in a terminal first (both use port 5018).
+      "name": "API (debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build api",
+      "program": "${workspaceFolder}/src/DigitalBank.Api/bin/Debug/net10.0/DigitalBank.Api.dll",
+      "cwd": "${workspaceFolder}/src/DigitalBank.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5018"
+      },
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      // Opens Microsoft Edge connected to VS Code, so breakpoints in frontend/src/**/*.tsx stop inside the editor.
+      // Start the website first: `cd frontend`, then `npm run dev`.
+      "name": "Website in Edge (debug)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/frontend"
+    }
+  ]
+}
